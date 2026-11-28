@@ -1,0 +1,5 @@
+# Configurações pessoais do Claude Code (não publicar)
+.claude/settings.local.json
+# Arquivos de sistema
+Thumbs.db
+desktop.ini

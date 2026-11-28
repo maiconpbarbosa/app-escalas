@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1E2A3A">
+  <title>Escalas – CCB Vila Resistência</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <!-- Ícones e ajustes para instalar no celular (Android e iPhone) -->
+  <link rel="icon" type="image/png" href="icones/icone-192.png">
+  <link rel="apple-touch-icon" href="icones/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Escalas">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <!-- Cabeçalho escuro, como nas escalas impressas -->
+  <header class="topo">
+    <h1>Escalas</h1>
+    <p>CCB Vila Resistência</p>
+  </header>
+
+  <main>
+    <!-- Escolha do mês -->
+    <nav class="seletor-mes" aria-label="Escolher mês">
+      <button id="mes-anterior" class="seta" aria-label="Mês anterior">‹</button>
+      <select id="mes" aria-label="Mês"></select>
+      <button id="mes-seguinte" class="seta" aria-label="Próximo mês">›</button>
+    </nav>
+
+    <!-- Conteúdo do mês (preenchido pelo js/tela-mes.js) -->
+    <div id="conteudo">
+      <p class="aviso">Carregando escalas…</p>
+    </div>
+
+    <!-- Backup: salvar e recuperar os dados (js/backup.js) -->
+    <section class="cartao backup">
+      <div class="cartao-topo">
+        <span class="rotulo">Backup</span>
+      </div>
+      <p class="backup-texto">
+        As trocas ficam salvas só neste aparelho. Exporte um backup de vez em quando
+        e guarde o arquivo (por exemplo, no Google Drive).
+      </p>
+      <div class="botoes">
+        <button id="exportar-backup" class="botao">Exportar backup</button>
+        <button id="importar-backup" class="botao botao-cinza-fixo">Importar backup</button>
+      </div>
+      <input id="arquivo-backup" type="file" accept=".json,application/json" hidden>
+      <p id="backup-status" class="backup-status" role="status"></p>
+    </section>
+  </main>
+
+  <!-- Janela de troca (preenchida pelo js/tela-mes.js) -->
+  <dialog id="janela-troca"></dialog>
+
+  <footer class="rodape">
+    Escala referente aos ensaios da CCB Vila Resistência.
+  </footer>
+
+  <script src="js/dados.js"></script>
+  <script src="js/tela-mes.js"></script>
+  <script src="js/backup.js"></script>
+  <script>
+    // Liga o service worker (permite instalar e abrir sem internet)
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>

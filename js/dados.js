@@ -1,0 +1,285 @@
+// ============================================================
+// CAMADA DE DADOS
+// Toda leitura de escalas passa por aqui. A tela nunca lê o JSON
+// diretamente. Assim, na Fase 2, basta trocar este arquivo para
+// buscar os dados na nuvem, sem mexer na tela.
+// ============================================================
+
+const Dados = (() => {
+  let base = null; // dados em uso (oficiais ou com as trocas feitas no app)
+
+  // Nome usado para guardar os dados alterados no próprio aparelho
+  const CHAVE_SALVOS = "escalas-dados";
+
+  // Funções que aparecem na tela do ensaio, na ordem da mensagem do WhatsApp.
+  // "parte": para a escala de duplas Porta/Sanitário (0 = 1º nome, 1 = 2º nome).
+  const FUNCOES_ENSAIO = [
+    { titulo: "Porteiros", escala: "porteiros" },
+    { titulo: "Estacionamento", escala: "estacionamento" },
+    { titulo: "Operador do Som", escala: "som_ensaio" },
+    { titulo: "Auxiliar da Porta", escala: "auxiliares_sanitarios", parte: 0 },
+    { titulo: "Sanitário", escala: "auxiliares_sanitarios", parte: 1 },
+  ];
+
+  const NOMES_MESES = [
+    "JANEIRO", "FEVEREIRO", "MARÇO", "ABRIL", "MAIO", "JUNHO",
+    "JULHO", "AGOSTO", "SETEMBRO", "OUTUBRO", "NOVEMBRO", "DEZEMBRO",
+  ];
+
+  // Lê o JSON oficial (dados/escalas-2027.json)
+  async function lerOficiais() {
+    const resposta = await fetch("dados/escalas-2027.json", { cache: "no-cache" });
+    if (!resposta.ok) throw new Error("Não foi possível ler dados/escalas-2027.json");
+    return resposta.json();
+  }
+
+  // Carrega os dados: se houver trocas salvas no aparelho, usa elas;
+  // senão, usa os dados oficiais.
+  async function carregar() {
+    try {
+      const salvos = localStorage.getItem(CHAVE_SALVOS);
+      if (salvos) {
+        base = JSON.parse(salvos);
+        return base;
+      }
+    } catch (e) {
+      // dados salvos com problema: ignora e usa os oficiais
+    }
+    base = await lerOficiais();
+    return base;
+  }
+
+  // Guarda os dados atuais no aparelho
+  function salvar() {
+    try {
+      localStorage.setItem(CHAVE_SALVOS, JSON.stringify(base));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Existe alguma troca feita no app?
+  function temAlteracoes() {
+    try {
+      return !!localStorage.getItem(CHAVE_SALVOS);
+    } catch (e) {
+      return false;
+    }
+  }
+
+  // Apaga as trocas do aparelho e volta aos dados oficiais
+  async function voltarAosOficiais() {
+    try {
+      localStorage.removeItem(CHAVE_SALVOS);
+    } catch (e) {}
+    base = await lerOficiais();
+  }
+
+  // Troca quem está escalado em uma data.
+  // idEscala: ex. "porteiros"; data: "2027-02-13"; novoNome: ex. "NELSON / EMERSON"
+  // parte (opcional): só para Porta/Sanitário. 0 troca só o 1º nome, 1 troca só o 2º.
+  function trocarEscalado(idEscala, data, novoNome, parte) {
+    const item = escala(idEscala).datas.find((d) => d.data === data);
+    if (!item) return false;
+    novoNome = novoNome.trim().toUpperCase();
+    if (!novoNome) return false;
+
+    let novaEquipe = novoNome;
+    if (parte !== undefined) {
+      const nomes = item.equipe.split("/").map((n) => n.trim());
+      nomes[parte] = novoNome;
+      novaEquipe = nomes.join(" / ");
+    }
+
+    // Guarda quem era o oficial, para mostrar "trocado" e poder desfazer
+    if (item.equipe_oficial === undefined) item.equipe_oficial = item.equipe;
+    item.equipe = novaEquipe;
+    if (item.equipe === item.equipe_oficial) delete item.equipe_oficial; // voltou ao original
+    return salvar();
+  }
+
+  // Desfaz a troca de uma data (volta ao nome oficial)
+  function desfazerTroca(idEscala, data) {
+    const item = escala(idEscala).datas.find((d) => d.data === data);
+    if (!item || item.equipe_oficial === undefined) return false;
+    item.equipe = item.equipe_oficial;
+    delete item.equipe_oficial;
+    return salvar();
+  }
+
+  function ano() {
+    return base.ano;
+  }
+
+  function escala(id) {
+    return base.escalas.find((e) => e.id === id);
+  }
+
+  // Cores da equipe (cor_nome = forte, cor_data = clara). Padrão: cinza.
+  function coresDaEquipe(escalaObj, equipe) {
+    const c = (escalaObj.cor_por_equipe || []).find((x) => x.equipe === equipe);
+    return c
+      ? { forte: "#" + c.cor_nome, clara: "#" + c.cor_data }
+      : { forte: "#D0D5DD", clara: "#EEF0F3" };
+  }
+
+  // "2027-01-09" -> mês 1 (janeiro)
+  function mesDaData(dataIso) {
+    return Number(dataIso.slice(5, 7));
+  }
+
+  // Monta tudo o que a tela do mês precisa mostrar.
+  // mes: 1 a 12
+  function resumoDoMes(mes) {
+    // --- Ensaio ---
+    const funcoes = FUNCOES_ENSAIO.map((f) => {
+      const esc = escala(f.escala);
+      const item = esc.datas.find((d) => mesDaData(d.data) === mes);
+      if (!item) return { titulo: f.titulo, nome: "—", cores: coresDaEquipe(esc, null) };
+
+      let nome = item.equipe;
+      let oficial = item.equipe_oficial; // só existe se foi trocado
+      if (f.parte !== undefined) {
+        // "INÊS / ISMARITA" -> parte 0 = INÊS, parte 1 = ISMARITA
+        const pedaco = (texto) => (texto.split("/")[f.parte] || "").trim();
+        nome = pedaco(item.equipe) || "—";
+        // Só conta como "trocado" se ESTE nome mudou (não o da outra irmã)
+        if (oficial !== undefined && pedaco(oficial) === nome) oficial = undefined;
+      }
+      return {
+        titulo: f.titulo,
+        nome,
+        equipe: item.equipe,
+        data: item.data,
+        cores: coresDaEquipe(esc, item.equipe),
+        // informações para a tela de troca
+        idEscala: f.escala,
+        parte: f.parte,
+        opcoes: esc.rodizio_ordem || [],
+        oficial,
+      };
+    });
+
+    // Data do ensaio: a mesma em todas as escalas do ensaio
+    const dataEnsaio = (funcoes.find((f) => f.data) || {}).data || null;
+
+    // --- Reunião de Jovens (domingos do mês) ---
+    const escJovens = escala("som_reuniao_jovens");
+    const domingos = escJovens.datas
+      .filter((d) => mesDaData(d.data) === mes)
+      .map((d) => ({
+        data: d.data,
+        nome: d.equipe,
+        cores: coresDaEquipe(escJovens, d.equipe),
+        titulo: "Som – Reunião de Jovens",
+        idEscala: "som_reuniao_jovens",
+        opcoes: escJovens.rodizio_ordem || [],
+        oficial: d.equipe_oficial,
+      }));
+
+    return { mes, nomeMes: NOMES_MESES[mes - 1], dataEnsaio, funcoes, domingos };
+  }
+
+  // ----------------------------------------------------------
+  // MENSAGEM DO WHATSAPP (somente ensaio)
+  // Modelo igual ao docs/MENSAGEM-WHATSAPP.md.
+  // As palavras entre chaves {ASSIM} são trocadas pelos dados do mês.
+  // No WhatsApp: *texto* = negrito e `texto` = letra monoespaçada.
+  // (Mais à frente este texto poderá ser editado pelo app.)
+  // ----------------------------------------------------------
+  const MODELO_MENSAGEM = [
+    "*IRMÃOS E IRMÃS ESCALADOS PARA O ENSAIO DO MÊS DE `{MES} {DATA}`*",
+    "",
+    "Portanto, meus amados irmãos, sede firmes e constantes, sempre abundantes na obra do Senhor, sabendo que o vosso trabalho não é vão no Senhor.",
+    "(1 Coríntios 15:58)",
+    "",
+    "`PORTEIROS:` *{PORTEIROS}*",
+    "",
+    "`ESTACIONAMENTO:` *{ESTACIONAMENTO}*",
+    "",
+    "`OPERADOR DO SOM:` *{SOM}*",
+    "",
+    "`AUXILIAR DA PORTA:` *{AUXILIAR DA PORTA}*",
+    "",
+    "`SANITÁRIO:` *{SANITÁRIO}*",
+    "",
+    "CASO ALGUÉM QUE ESTEJA ESCALADO PARA CUIDAR NÃO PUDER COMPARECER, POR GENTILEZA AVISAR UM OUTRO IRMÃO OU IRMÃ PARA ATENDER.",
+    "",
+    "QUE DEUS ABENÇOE A TODOS PELA DISPOSIÇÃO E ZELO PELA OBRA 🙏",
+  ].join("\n");
+
+  // Monta a mensagem pronta do mês. Retorna null se não houver ensaio.
+  function mensagemDoMes(mes) {
+    const r = resumoDoMes(mes);
+    if (!r.dataEnsaio) return null;
+
+    // Nome de quem está em cada função, pelo título usado em FUNCOES_ENSAIO
+    const nome = (titulo) => (r.funcoes.find((f) => f.titulo === titulo) || {}).nome || "—";
+    const [a, m, d] = r.dataEnsaio.split("-");
+
+    const valores = {
+      "{MES}": r.nomeMes,
+      "{DATA}": `${d}/${m}/${a}`,
+      "{PORTEIROS}": nome("Porteiros"),
+      "{ESTACIONAMENTO}": nome("Estacionamento"),
+      "{SOM}": nome("Operador do Som"),
+      "{AUXILIAR DA PORTA}": nome("Auxiliar da Porta"),
+      "{SANITÁRIO}": nome("Sanitário"),
+    };
+
+    let texto = MODELO_MENSAGEM;
+    for (const [chave, valor] of Object.entries(valores)) {
+      texto = texto.split(chave).join(valor);
+    }
+    return texto;
+  }
+
+  // ----------------------------------------------------------
+  // BACKUP
+  // ----------------------------------------------------------
+
+  // Texto JSON com os dados atuais (inclui as trocas), para salvar em arquivo
+  function exportar() {
+    return JSON.stringify(base, null, 2);
+  }
+
+  // Escalas que o app precisa encontrar dentro de um backup
+  const ESCALAS_OBRIGATORIAS = [
+    "porteiros", "estacionamento", "som_ensaio",
+    "auxiliares_sanitarios", "som_reuniao_jovens",
+  ];
+
+  // Lê um backup (texto JSON), confere se está certo e passa a usá-lo.
+  // Devolve { ok: true } ou { ok: false, erro: "motivo" }.
+  function importar(texto) {
+    let novo;
+    try {
+      novo = JSON.parse(texto);
+    } catch (e) {
+      return { ok: false, erro: "O arquivo não é um backup válido (não é JSON)." };
+    }
+    if (!novo || typeof novo.ano !== "number" || !Array.isArray(novo.escalas)) {
+      return { ok: false, erro: "O arquivo não parece ser um backup deste app." };
+    }
+    for (const id of ESCALAS_OBRIGATORIAS) {
+      const e = novo.escalas.find((x) => x && x.id === id);
+      if (!e || !Array.isArray(e.datas)) {
+        return { ok: false, erro: `O backup está incompleto (falta a escala "${id}").` };
+      }
+    }
+    const anterior = base;
+    base = novo;
+    if (!salvar()) {
+      base = anterior;
+      return { ok: false, erro: "Não foi possível salvar os dados neste aparelho." };
+    }
+    return { ok: true };
+  }
+
+  return {
+    carregar, ano, resumoDoMes, mensagemDoMes, NOMES_MESES,
+    trocarEscalado, desfazerTroca, temAlteracoes, voltarAosOficiais,
+    exportar, importar,
+  };
+})();

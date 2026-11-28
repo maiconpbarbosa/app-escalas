@@ -1,0 +1,716 @@
+{
+  "ano": 2027,
+  "observacao": "Dados oficiais aprovados pelo Maicon em 28/11/2026. Datas no formato AAAA-MM-DD.",
+  "escalas": [
+    {
+      "id": "auxiliares_sanitarios",
+      "nome": "Auxiliares da Porta e Sanitários",
+      "evento": "Ensaio",
+      "quando": "Todo 2º sábado do mês (ensaio). Cada linha é escalada no mês em que aparece a data.",
+      "quem_serve": "irmãs",
+      "cor_por_equipe": [
+        {
+          "equipe": "INÊS / ISMARITA",
+          "cor_nome": "5B9BE6",
+          "cor_data": "A9CCF5"
+        },
+        {
+          "equipe": "IVONE / MARIA APARECIDA",
+          "cor_nome": "6CC24A",
+          "cor_data": "B5E3A1"
+        },
+        {
+          "equipe": "ANA / OLIVINA",
+          "cor_nome": "F59A45",
+          "cor_data": "FAC89A"
+        },
+        {
+          "equipe": "IOLANDA / OLGA",
+          "cor_nome": "B98A5C",
+          "cor_data": "DDC2A4"
+        },
+        {
+          "equipe": "CLEUZA / ROSE",
+          "cor_nome": "A97FD8",
+          "cor_data": "D5C0F0"
+        },
+        {
+          "equipe": "NEIVA / JOSIANE",
+          "cor_nome": "E8C547",
+          "cor_data": "F5E4A0"
+        },
+        {
+          "equipe": "LORENA / TEREZA",
+          "cor_nome": "E87DA8",
+          "cor_data": "F6C6DA"
+        },
+        {
+          "equipe": "MARINA / VANILDA",
+          "cor_nome": "3FB8AF",
+          "cor_data": "A8E0DB"
+        }
+      ],
+      "rodizio_ordem": [
+        "INÊS / ISMARITA",
+        "IVONE / MARIA APARECIDA",
+        "ANA / OLIVINA",
+        "IOLANDA / OLGA",
+        "CLEUZA / ROSE",
+        "NEIVA / JOSIANE",
+        "LORENA / TEREZA",
+        "MARINA / VANILDA"
+      ],
+      "datas": [
+        {
+          "data": "2027-01-09",
+          "dia": "Sábado",
+          "equipe": "INÊS / ISMARITA"
+        },
+        {
+          "data": "2027-02-13",
+          "dia": "Sábado",
+          "equipe": "IVONE / MARIA APARECIDA"
+        },
+        {
+          "data": "2027-03-13",
+          "dia": "Sábado",
+          "equipe": "ANA / OLIVINA"
+        },
+        {
+          "data": "2027-04-10",
+          "dia": "Sábado",
+          "equipe": "IOLANDA / OLGA"
+        },
+        {
+          "data": "2027-05-08",
+          "dia": "Sábado",
+          "equipe": "CLEUZA / ROSE"
+        },
+        {
+          "data": "2027-06-12",
+          "dia": "Sábado",
+          "equipe": "NEIVA / JOSIANE"
+        },
+        {
+          "data": "2027-07-10",
+          "dia": "Sábado",
+          "equipe": "LORENA / TEREZA"
+        },
+        {
+          "data": "2027-08-14",
+          "dia": "Sábado",
+          "equipe": "MARINA / VANILDA"
+        },
+        {
+          "data": "2027-09-11",
+          "dia": "Sábado",
+          "equipe": "INÊS / ISMARITA"
+        },
+        {
+          "data": "2027-10-09",
+          "dia": "Sábado",
+          "equipe": "IVONE / MARIA APARECIDA"
+        },
+        {
+          "data": "2027-11-13",
+          "dia": "Sábado",
+          "equipe": "ANA / OLIVINA"
+        },
+        {
+          "data": "2027-12-11",
+          "dia": "Sábado",
+          "equipe": "IOLANDA / OLGA"
+        }
+      ],
+      "formato_equipe": "AUXILIAR DA PORTA / SANITÁRIO (1º nome = Porta, 2º = Sanitário)"
+    },
+    {
+      "id": "porteiros",
+      "nome": "Porteiros",
+      "evento": "Ensaio",
+      "quando": "Todo 2º sábado do mês (ensaio). Cada linha é escalada no mês em que aparece a data.",
+      "quem_serve": "irmãos",
+      "cor_por_equipe": [
+        {
+          "equipe": "JOÃO ROSÁRIO / JOSÉ VALMIR",
+          "cor_nome": "5B9BE6",
+          "cor_data": "A9CCF5"
+        },
+        {
+          "equipe": "NELSON / EMERSON",
+          "cor_nome": "6CC24A",
+          "cor_data": "B5E3A1"
+        },
+        {
+          "equipe": "GONÇALVES / GIDEÃO / ADALBERTO",
+          "cor_nome": "F59A45",
+          "cor_data": "FAC89A"
+        },
+        {
+          "equipe": "VINICIUS / MOISÉS",
+          "cor_nome": "B98A5C",
+          "cor_data": "DDC2A4"
+        },
+        {
+          "equipe": "LUIS / JOSÉ BRALIA",
+          "cor_nome": "A97FD8",
+          "cor_data": "D5C0F0"
+        }
+      ],
+      "rodizio_ordem": [
+        "JOÃO ROSÁRIO / JOSÉ VALMIR",
+        "NELSON / EMERSON",
+        "GONÇALVES / GIDEÃO / ADALBERTO",
+        "VINICIUS / MOISÉS",
+        "LUIS / JOSÉ BRALIA"
+      ],
+      "datas": [
+        {
+          "data": "2027-01-09",
+          "dia": "Sábado",
+          "equipe": "JOÃO ROSÁRIO / JOSÉ VALMIR"
+        },
+        {
+          "data": "2027-02-13",
+          "dia": "Sábado",
+          "equipe": "NELSON / EMERSON"
+        },
+        {
+          "data": "2027-03-13",
+          "dia": "Sábado",
+          "equipe": "GONÇALVES / GIDEÃO / ADALBERTO"
+        },
+        {
+          "data": "2027-04-10",
+          "dia": "Sábado",
+          "equipe": "VINICIUS / MOISÉS"
+        },
+        {
+          "data": "2027-05-08",
+          "dia": "Sábado",
+          "equipe": "LUIS / JOSÉ BRALIA"
+        },
+        {
+          "data": "2027-06-12",
+          "dia": "Sábado",
+          "equipe": "JOÃO ROSÁRIO / JOSÉ VALMIR"
+        },
+        {
+          "data": "2027-07-10",
+          "dia": "Sábado",
+          "equipe": "NELSON / EMERSON"
+        },
+        {
+          "data": "2027-08-14",
+          "dia": "Sábado",
+          "equipe": "GONÇALVES / GIDEÃO / ADALBERTO"
+        },
+        {
+          "data": "2027-09-11",
+          "dia": "Sábado",
+          "equipe": "VINICIUS / MOISÉS"
+        },
+        {
+          "data": "2027-10-09",
+          "dia": "Sábado",
+          "equipe": "LUIS / JOSÉ BRALIA"
+        },
+        {
+          "data": "2027-11-13",
+          "dia": "Sábado",
+          "equipe": "JOÃO ROSÁRIO / JOSÉ VALMIR"
+        },
+        {
+          "data": "2027-12-11",
+          "dia": "Sábado",
+          "equipe": "NELSON / EMERSON"
+        }
+      ]
+    },
+    {
+      "id": "estacionamento",
+      "nome": "Estacionamento",
+      "evento": "Ensaio",
+      "quando": "Todo 2º sábado do mês (ensaio). Cada linha é escalada no mês em que aparece a data.",
+      "quem_serve": "irmãos",
+      "cor_por_equipe": [
+        {
+          "equipe": "ANDERSON",
+          "cor_nome": "5B9BE6",
+          "cor_data": "A9CCF5"
+        },
+        {
+          "equipe": "IVO",
+          "cor_nome": "6CC24A",
+          "cor_data": "B5E3A1"
+        },
+        {
+          "equipe": "MARQUINHOS",
+          "cor_nome": "F59A45",
+          "cor_data": "FAC89A"
+        }
+      ],
+      "rodizio_ordem": [
+        "ANDERSON",
+        "IVO",
+        "MARQUINHOS"
+      ],
+      "datas": [
+        {
+          "data": "2027-01-09",
+          "dia": "Sábado",
+          "equipe": "ANDERSON"
+        },
+        {
+          "data": "2027-02-13",
+          "dia": "Sábado",
+          "equipe": "IVO"
+        },
+        {
+          "data": "2027-03-13",
+          "dia": "Sábado",
+          "equipe": "MARQUINHOS"
+        },
+        {
+          "data": "2027-04-10",
+          "dia": "Sábado",
+          "equipe": "ANDERSON"
+        },
+        {
+          "data": "2027-05-08",
+          "dia": "Sábado",
+          "equipe": "IVO"
+        },
+        {
+          "data": "2027-06-12",
+          "dia": "Sábado",
+          "equipe": "MARQUINHOS"
+        },
+        {
+          "data": "2027-07-10",
+          "dia": "Sábado",
+          "equipe": "ANDERSON"
+        },
+        {
+          "data": "2027-08-14",
+          "dia": "Sábado",
+          "equipe": "IVO"
+        },
+        {
+          "data": "2027-09-11",
+          "dia": "Sábado",
+          "equipe": "MARQUINHOS"
+        },
+        {
+          "data": "2027-10-09",
+          "dia": "Sábado",
+          "equipe": "ANDERSON"
+        },
+        {
+          "data": "2027-11-13",
+          "dia": "Sábado",
+          "equipe": "IVO"
+        },
+        {
+          "data": "2027-12-11",
+          "dia": "Sábado",
+          "equipe": "MARQUINHOS"
+        }
+      ]
+    },
+    {
+      "id": "som_ensaio",
+      "nome": "Operadores de Som – Ensaio",
+      "evento": "Ensaio",
+      "quando": "Todo 2º sábado do mês (ensaio). Cada linha é escalada no mês em que aparece a data.",
+      "quem_serve": "irmãos",
+      "cor_por_equipe": [
+        {
+          "equipe": "REINALDO",
+          "cor_nome": "5B9BE6",
+          "cor_data": "A9CCF5"
+        },
+        {
+          "equipe": "LUIZ CLAUDIO",
+          "cor_nome": "6CC24A",
+          "cor_data": "B5E3A1"
+        },
+        {
+          "equipe": "MARCELO",
+          "cor_nome": "F59A45",
+          "cor_data": "FAC89A"
+        },
+        {
+          "equipe": "NALDO",
+          "cor_nome": "B98A5C",
+          "cor_data": "DDC2A4"
+        }
+      ],
+      "rodizio_ordem": [
+        "REINALDO",
+        "LUIZ CLAUDIO",
+        "MARCELO",
+        "NALDO"
+      ],
+      "datas": [
+        {
+          "data": "2027-01-09",
+          "dia": "Sábado",
+          "equipe": "REINALDO"
+        },
+        {
+          "data": "2027-02-13",
+          "dia": "Sábado",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-03-13",
+          "dia": "Sábado",
+          "equipe": "MARCELO"
+        },
+        {
+          "data": "2027-04-10",
+          "dia": "Sábado",
+          "equipe": "NALDO"
+        },
+        {
+          "data": "2027-05-08",
+          "dia": "Sábado",
+          "equipe": "REINALDO"
+        },
+        {
+          "data": "2027-06-12",
+          "dia": "Sábado",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-07-10",
+          "dia": "Sábado",
+          "equipe": "MARCELO"
+        },
+        {
+          "data": "2027-08-14",
+          "dia": "Sábado",
+          "equipe": "NALDO"
+        },
+        {
+          "data": "2027-09-11",
+          "dia": "Sábado",
+          "equipe": "REINALDO"
+        },
+        {
+          "data": "2027-10-09",
+          "dia": "Sábado",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-11-13",
+          "dia": "Sábado",
+          "equipe": "MARCELO"
+        },
+        {
+          "data": "2027-12-11",
+          "dia": "Sábado",
+          "equipe": "NALDO"
+        }
+      ]
+    },
+    {
+      "id": "som_reuniao_jovens",
+      "nome": "Operadores de Som – Reunião de Jovens",
+      "evento": "Reunião de Jovens",
+      "quando": "Todos os domingos (Reunião de Jovens). Cada operador serve um domingo a cada 4 semanas.",
+      "quem_serve": "irmãos",
+      "cor_por_equipe": [
+        {
+          "equipe": "NALDO",
+          "cor_nome": "5B9BE6",
+          "cor_data": "A9CCF5"
+        },
+        {
+          "equipe": "LUIZ CLAUDIO",
+          "cor_nome": "6CC24A",
+          "cor_data": "B5E3A1"
+        },
+        {
+          "equipe": "THIAGO",
+          "cor_nome": "F59A45",
+          "cor_data": "FAC89A"
+        },
+        {
+          "equipe": "SIDINEI",
+          "cor_nome": "B98A5C",
+          "cor_data": "DDC2A4"
+        }
+      ],
+      "rodizio_ordem": [
+        "NALDO",
+        "LUIZ CLAUDIO",
+        "THIAGO",
+        "SIDINEI"
+      ],
+      "datas": [
+        {
+          "data": "2027-01-03",
+          "dia": "Domingo",
+          "equipe": "NALDO"
+        },
+        {
+          "data": "2027-01-10",
+          "dia": "Domingo",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-01-17",
+          "dia": "Domingo",
+          "equipe": "THIAGO"
+        },
+        {
+          "data": "2027-01-24",
+          "dia": "Domingo",
+          "equipe": "SIDINEI"
+        },
+        {
+          "data": "2027-01-31",
+          "dia": "Domingo",
+          "equipe": "NALDO"
+        },
+        {
+          "data": "2027-02-07",
+          "dia": "Domingo",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-02-14",
+          "dia": "Domingo",
+          "equipe": "THIAGO"
+        },
+        {
+          "data": "2027-02-21",
+          "dia": "Domingo",
+          "equipe": "SIDINEI"
+        },
+        {
+          "data": "2027-02-28",
+          "dia": "Domingo",
+          "equipe": "NALDO"
+        },
+        {
+          "data": "2027-03-07",
+          "dia": "Domingo",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-03-14",
+          "dia": "Domingo",
+          "equipe": "THIAGO"
+        },
+        {
+          "data": "2027-03-21",
+          "dia": "Domingo",
+          "equipe": "SIDINEI"
+        },
+        {
+          "data": "2027-03-28",
+          "dia": "Domingo",
+          "equipe": "NALDO"
+        },
+        {
+          "data": "2027-04-04",
+          "dia": "Domingo",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-04-11",
+          "dia": "Domingo",
+          "equipe": "THIAGO"
+        },
+        {
+          "data": "2027-04-18",
+          "dia": "Domingo",
+          "equipe": "SIDINEI"
+        },
+        {
+          "data": "2027-04-25",
+          "dia": "Domingo",
+          "equipe": "NALDO"
+        },
+        {
+          "data": "2027-05-02",
+          "dia": "Domingo",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-05-09",
+          "dia": "Domingo",
+          "equipe": "THIAGO"
+        },
+        {
+          "data": "2027-05-16",
+          "dia": "Domingo",
+          "equipe": "SIDINEI"
+        },
+        {
+          "data": "2027-05-23",
+          "dia": "Domingo",
+          "equipe": "NALDO"
+        },
+        {
+          "data": "2027-05-30",
+          "dia": "Domingo",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-06-06",
+          "dia": "Domingo",
+          "equipe": "THIAGO"
+        },
+        {
+          "data": "2027-06-13",
+          "dia": "Domingo",
+          "equipe": "SIDINEI"
+        },
+        {
+          "data": "2027-06-20",
+          "dia": "Domingo",
+          "equipe": "NALDO"
+        },
+        {
+          "data": "2027-06-27",
+          "dia": "Domingo",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-07-04",
+          "dia": "Domingo",
+          "equipe": "THIAGO"
+        },
+        {
+          "data": "2027-07-11",
+          "dia": "Domingo",
+          "equipe": "SIDINEI"
+        },
+        {
+          "data": "2027-07-18",
+          "dia": "Domingo",
+          "equipe": "NALDO"
+        },
+        {
+          "data": "2027-07-25",
+          "dia": "Domingo",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-08-01",
+          "dia": "Domingo",
+          "equipe": "THIAGO"
+        },
+        {
+          "data": "2027-08-08",
+          "dia": "Domingo",
+          "equipe": "SIDINEI"
+        },
+        {
+          "data": "2027-08-15",
+          "dia": "Domingo",
+          "equipe": "NALDO"
+        },
+        {
+          "data": "2027-08-22",
+          "dia": "Domingo",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-08-29",
+          "dia": "Domingo",
+          "equipe": "THIAGO"
+        },
+        {
+          "data": "2027-09-05",
+          "dia": "Domingo",
+          "equipe": "SIDINEI"
+        },
+        {
+          "data": "2027-09-12",
+          "dia": "Domingo",
+          "equipe": "NALDO"
+        },
+        {
+          "data": "2027-09-19",
+          "dia": "Domingo",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-09-26",
+          "dia": "Domingo",
+          "equipe": "THIAGO"
+        },
+        {
+          "data": "2027-10-03",
+          "dia": "Domingo",
+          "equipe": "SIDINEI"
+        },
+        {
+          "data": "2027-10-10",
+          "dia": "Domingo",
+          "equipe": "NALDO"
+        },
+        {
+          "data": "2027-10-17",
+          "dia": "Domingo",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-10-24",
+          "dia": "Domingo",
+          "equipe": "THIAGO"
+        },
+        {
+          "data": "2027-10-31",
+          "dia": "Domingo",
+          "equipe": "SIDINEI"
+        },
+        {
+          "data": "2027-11-07",
+          "dia": "Domingo",
+          "equipe": "NALDO"
+        },
+        {
+          "data": "2027-11-14",
+          "dia": "Domingo",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-11-21",
+          "dia": "Domingo",
+          "equipe": "THIAGO"
+        },
+        {
+          "data": "2027-11-28",
+          "dia": "Domingo",
+          "equipe": "SIDINEI"
+        },
+        {
+          "data": "2027-12-05",
+          "dia": "Domingo",
+          "equipe": "NALDO"
+        },
+        {
+          "data": "2027-12-12",
+          "dia": "Domingo",
+          "equipe": "LUIZ CLAUDIO"
+        },
+        {
+          "data": "2027-12-19",
+          "dia": "Domingo",
+          "equipe": "THIAGO"
+        },
+        {
+          "data": "2027-12-26",
+          "dia": "Domingo",
+          "equipe": "SIDINEI"
+        }
+      ]
+    }
+  ]
+}
