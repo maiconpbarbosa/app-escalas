@@ -23,3 +23,4 @@
 | 28/11/2026 | O próximo passo é deixar o app instalável no celular e publicá-lo, antes de editar listas e texto. | Assim o Maicon já pode começar a usar no Android. |
 | 28/11/2026 | Service worker com estratégia "internet primeiro" (cópia no aparelho só quando estiver sem internet). | As mudanças aparecem na hora, sem o Maicon precisar limpar nada, e o app ainda abre sem internet. |
 | 28/11/2026 | Ícones gerados por script próprio (`ferramentas/gerar-icones.js`), sem programas extras. | Manter o projeto sem dependências; dá para refazer o ícone a qualquer momento. |
+| 28/11/2026 | Publicado no GitHub Pages, repositório **público** `maiconpbarbosa/app-escalas`. | Aprovado pelo Maicon, ciente de que os nomes das escalas ficam visíveis a quem tiver o link. Gratuito e com https (necessário para instalar no celular). |

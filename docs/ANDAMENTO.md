@@ -4,7 +4,7 @@
 > e atualizá-lo ao final de cada tarefa.
 
 ## Situação atual
-**Fase:** Fase 1 em desenvolvimento. Prontos e testados no navegador: **tela do mês**, **mensagem pronta do WhatsApp** e **troca do escalado de uma data** **backup (exportar/importar)** e **PWA instalável** (ícones + service worker; abre sem internet). Falta **publicar** com link https para usar no celular.
+**Fase:** Fase 1 em desenvolvimento. Prontos e testados no navegador: **tela do mês**, **mensagem pronta do WhatsApp** e **troca do escalado de uma data** **backup (exportar/importar)** e **PWA instalável** (ícones + service worker; abre sem internet). **Publicado** em https://maiconpbarbosa.github.io/app-escalas/
 
 ### Como o código está organizado
 - `index.html`: página única do app (inclui o `<dialog id="janela-troca">`).
@@ -24,12 +24,15 @@
 - `servidor.js` + `abrir-app.bat`: servidor local (Node, sem dependências) na porta 8080. Necessário porque o navegador não lê o JSON se a página for aberta com dois cliques.
 - `.claude/launch.json`: configuração para o Claude Code abrir o app no navegador interno.
 
+## Publicação (GitHub Pages)
+- Link do app: **https://maiconpbarbosa.github.io/app-escalas/**
+- Repositório (público): https://github.com/maiconpbarbosa/app-escalas — branch `main`, pasta raiz. A pasta do notebook já é um repositório Git ligado a ele (`origin`).
+- **Para publicar uma mudança:** `git add -A`, `git commit -m "..."` e `git push` (o login do GitHub já está salvo no Git do notebook). O site atualiza em 1 a 2 minutos. Sempre testar no notebook antes e avisar o Maicon antes de enviar.
+- O `gh` (GitHub CLI) **não** está instalado; configurações do repositório são feitas pelo site (o Maicon está logado no navegador interno do Claude Code).
+
 ## Próximo passo
-1. **Publicar o app com link https fixo** para o Maicon instalar no Android. O service worker e a instalação só funcionam em https (ou localhost); por isso o celular não consegue testar pelo IP do notebook.
-   - Sugestão registrada: **GitHub Pages**. Precisa de: conta no GitHub do Maicon (ele cria e faz o login, a IA não cria contas nem digita senhas), um repositório (ex.: `app-escalas`) e enviar os arquivos (pelo site do GitHub, arrastando a pasta, ou com `git`/`gh` se instalados).
-   - Os arquivos `.claude/`, `servidor.js` e `abrir-app.bat` podem ir junto sem atrapalhar. Perguntar se o Maicon aceita o repositório público (os nomes dos irmãos ficam visíveis para quem tiver o link). Perguntar antes; alternativa: Netlify/Cloudflare Pages.
-   - Depois de publicado: no Android, abrir o link no Chrome → menu ⋮ → "Instalar app" / "Adicionar à tela inicial".
-2. Depois: editar listas de equipes (nomes e duplas) e editar o texto da mensagem (`MODELO_MENSAGEM`).
+1. O Maicon instala o app no Android e usa por alguns dias. Ajustar o que ele pedir.
+2. Depois: **editar as listas de equipes** (nomes e duplas, em `rodizio_ordem` e `cor_por_equipe`) e **editar o texto da mensagem** (`MODELO_MENSAGEM`, que precisará ir para os dados salvos em vez de ficar fixo no código).
 
 Observações de teste:
 - No navegador interno do Claude Code, o botão Copiar só funciona com clique de verdade (chamar `.click()` por script é bloqueado). Isso é normal.
@@ -51,7 +54,8 @@ Observações de teste:
 
 - **28/11/2026:** **PWA instalável**: ícones (cartão branco com faixas coloridas sobre fundo `#1E2A3A`), manifest completo, ajustes para iPhone e service worker. Testado no navegador: service worker ativo, 11 arquivos guardados e o app abriu com o servidor desligado.
 
+- **28/11/2026:** **publicado no GitHub Pages** (repositório público `maiconpbarbosa/app-escalas`). Testado no link: dados carregam, service worker ativo, 11 arquivos guardados.
+
 ## Pendências e dúvidas em aberto
 - Confirmar o emoji final da mensagem (por enquanto 🙏).
-- Definir onde publicar o app para abrir no celular (sugestão: GitHub Pages, que exige criar um repositório no GitHub). Decidir se pode ser público (nomes dos irmãos ficam visíveis a quem tiver o link).
 - Fase 2: escolher o serviço de nuvem e login (Supabase ou Firebase).
