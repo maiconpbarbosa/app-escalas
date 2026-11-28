@@ -11,7 +11,7 @@
 // aumente a VERSAO.
 // ============================================================
 
-const VERSAO = "escalas-v1";
+const VERSAO = "escalas-v2";
 
 const ARQUIVOS = [
   "./",
@@ -20,6 +20,7 @@ const ARQUIVOS = [
   "js/dados.js",
   "js/tela-mes.js",
   "js/backup.js",
+  "js/tela-equipes.js",
   "dados/escalas-2027.json",
   "manifest.webmanifest",
   "icones/icone-192.png",

@@ -24,3 +24,5 @@
 | 28/11/2026 | Service worker com estratégia "internet primeiro" (cópia no aparelho só quando estiver sem internet). | As mudanças aparecem na hora, sem o Maicon precisar limpar nada, e o app ainda abre sem internet. |
 | 28/11/2026 | Ícones gerados por script próprio (`ferramentas/gerar-icones.js`), sem programas extras. | Manter o projeto sem dependências; dá para refazer o ícone a qualquer momento. |
 | 28/11/2026 | Publicado no GitHub Pages, repositório **público** `maiconpbarbosa/app-escalas`. | Aprovado pelo Maicon, ciente de que os nomes das escalas ficam visíveis a quem tiver o link. Gratuito e com https (necessário para instalar no celular). |
+| 28/11/2026 | Edição das equipes em uma aba própria ("Equipes"), separada da tela do mês. | A tela do mês continua simples para o uso do dia a dia. |
+| 28/11/2026 | Editar a lista não refaz o rodízio: corrigir nome corrige também as datas; remover tira só da lista; as datas já escaladas só mudam pela troca na aba Mês. | Evita mudar sem querer as escalas de 2027 já aprovadas. Refazer o rodízio automaticamente fica para quando o Maicon pedir. |

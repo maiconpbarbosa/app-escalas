@@ -213,3 +213,72 @@ button.funcao-nome:active { filter: brightness(0.92); }
 
 .aviso-trocas { text-align: center; color: var(--suave); font-size: 0.9rem; margin-bottom: 16px; }
 .aviso-trocas p { margin: 0 0 4px; }
+
+/* Abas Mês / Equipes */
+.abas {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 16px;
+  background: #E4E7EC;
+  border-radius: 12px;
+}
+.aba {
+  flex: 1;
+  font: inherit;
+  font-weight: 700;
+  padding: 10px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--suave);
+  cursor: pointer;
+}
+.aba.ativa { background: var(--cartao); color: var(--texto); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12); }
+
+/* Tela de equipes */
+.rotulo-campo { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
+.campo-select {
+  width: 100%;
+  font: inherit;
+  font-weight: 600;
+  padding: 10px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--cartao);
+  color: var(--texto);
+}
+.dica { font-size: 0.85rem; color: var(--suave); margin: 8px 0 14px; }
+.lista-equipes { list-style: none; margin: 0; padding: 6px 0; }
+.equipe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  padding: 8px 14px;
+}
+.equipe + .equipe { border-top: 1px solid var(--borda); }
+.equipe-nome {
+  flex: 1 1 100%;
+  color: #000;
+  font-weight: 700;
+  padding: 8px 10px;
+  border-radius: 8px;
+  word-break: break-word;
+}
+.equipe-datas { font-size: 0.8rem; color: var(--suave); flex: 1; }
+.equipe-botoes { display: flex; gap: 6px; }
+.mini {
+  width: 40px;
+  height: 36px;
+  font-size: 1.05rem;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texto);
+  cursor: pointer;
+}
+.mini:disabled { opacity: 0.35; cursor: default; }
+.mini-perigo { color: #B42318; }
+.nova-equipe { padding: 12px 14px 14px; border-top: 1px solid var(--borda); }
+.nova-equipe .dica { margin: 0 0 8px; }

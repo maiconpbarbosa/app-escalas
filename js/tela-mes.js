@@ -197,7 +197,7 @@ function mostrarMes(mes) {
   const cartaoOficiais = Dados.temAlteracoes()
     ? `
       <div class="aviso-trocas">
-        <p>Há trocas feitas no app, salvas neste aparelho.</p>
+        <p>Há alterações feitas no app, salvas neste aparelho.</p>
         <button id="voltar-oficiais" class="botao botao-cinza">Voltar aos dados oficiais</button>
       </div>`
     : "";
@@ -213,7 +213,7 @@ function mostrarMes(mes) {
   if (botaoOficiais)
     botaoOficiais.addEventListener("click", async () => {
       const ok = confirm(
-        "Apagar TODAS as trocas feitas no app e voltar às escalas oficiais?\n\nIsso não pode ser desfeito."
+        "Apagar TODAS as alterações feitas no app (trocas e equipes) e voltar às escalas oficiais?\n\nIsso não pode ser desfeito."
       );
       if (!ok) return;
       await Dados.voltarAosOficiais();

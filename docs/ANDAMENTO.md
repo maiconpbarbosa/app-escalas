@@ -12,14 +12,16 @@
 - `js/dados.js`: **camada de dados** (objeto `Dados`). Só ela lê e grava dados. Na Fase 2, trocar só este arquivo para a nuvem.
   - Leitura: `carregar()` (usa as trocas salvas no `localStorage`, chave `escalas-dados`; se não houver, lê `dados/escalas-2027.json`), `ano()`, `resumoDoMes(mes)`, `mensagemDoMes(mes)`, `NOMES_MESES`.
   - Edição: `trocarEscalado(idEscala, data, novoNome, parte?)`, `desfazerTroca(idEscala, data)`, `temAlteracoes()`, `voltarAosOficiais()`.
+  - Equipes: `listarEscalas()`, `equipesDaEscala(id)`, `adicionarEquipe(id, nome)`, `renomearEquipe(id, antigo, novo)`, `removerEquipe(id, nome)`, `moverEquipe(id, nome, ±1)` (todas devolvem `{ok}` ou `{ok:false, erro}`). Nomes normalizados em maiúsculas com " / ". Nova equipe recebe a 1ª cor livre da `PALETA` (8 cores das escalas impressas). Corrigir nome também corrige as datas (e `equipe_oficial`). Remover tira só da lista; as datas já escaladas não mudam. Mudar a lista **não** refaz o rodízio.
   - Backup: `exportar()` (texto JSON com as trocas) e `importar(texto)` (confere `ano`, `escalas` e as 5 escalas obrigatórias; devolve `{ok}` ou `{ok:false, erro}`).
   - Ao trocar, o nome oficial fica guardado no campo `equipe_oficial` da data (é assim que a tela mostra "trocado" e permite desfazer).
   - Porta/Sanitário: `parte` 0 = Auxiliar da Porta, 1 = Sanitário. Escolher da lista troca a dupla inteira; digitar um nome troca só aquela irmã.
   - O modelo da mensagem fica na constante `MODELO_MENSAGEM` (marcadores `{MES}`, `{DATA}`, `{PORTEIROS}`, `{ESTACIONAMENTO}`, `{SOM}`, `{AUXILIAR DA PORTA}`, `{SANITÁRIO}`).
 - `js/tela-mes.js`: tela do mês (seletor de mês + cartões "Ensaio", "Mensagem para o WhatsApp" e "Reunião de Jovens"). Tocar em um nome abre a janela de troca (`abrirTroca`). Quando há trocas, aparece no fim o botão "Voltar aos dados oficiais" (pede confirmação).
+- `js/tela-equipes.js`: abas **Mês / Equipes** (alternam `#tela-mes` e `#tela-equipes`; ao voltar para Mês, redesenha) e a tela de equipes: escolher a escala, ↑ ↓ para a ordem, ✎ corrigir nome (`prompt`), ✕ remover (`confirm`), campo para adicionar.
 - `js/backup.js`: cartão "Backup" no fim da página (fixo no `index.html`). Exportar baixa `escalas-backup-AAAA-MM-DD.json`; Importar abre a escolha de arquivo, pede confirmação, substitui os dados e recarrega a página.
 - `manifest.webmanifest`: configuração do PWA (nome, cores, ícones).
-- `service-worker.js`: guarda os arquivos para abrir sem internet. Estratégia "internet primeiro" (sempre pega a versão nova se houver conexão). **Ao criar um arquivo novo no app, incluí-lo em `ARQUIVOS` e aumentar `VERSAO`** (hoje `escalas-v1`).
+- `service-worker.js`: guarda os arquivos para abrir sem internet. Estratégia "internet primeiro" (sempre pega a versão nova se houver conexão). **Ao criar um arquivo novo no app, incluí-lo em `ARQUIVOS` e aumentar `VERSAO`** (hoje `escalas-v2`).
 - `icones/`: `icone-192.png`, `icone-512.png` (também usado como maskable) e `apple-touch-icon.png` (iPhone). Gerados por `ferramentas/gerar-icones.js` (Node puro; rodar `node ferramentas/gerar-icones.js` para refazer).
 - `servidor.js` + `abrir-app.bat`: servidor local (Node, sem dependências) na porta 8080. Necessário porque o navegador não lê o JSON se a página for aberta com dois cliques.
 - `.claude/launch.json`: configuração para o Claude Code abrir o app no navegador interno.
@@ -31,14 +33,18 @@
 - O `gh` (GitHub CLI) **não** está instalado; configurações do repositório são feitas pelo site (o Maicon está logado no navegador interno do Claude Code).
 
 ## Próximo passo
-1. O Maicon instala o app no Android e usa por alguns dias. Ajustar o que ele pedir.
-2. Depois: **editar as listas de equipes** (nomes e duplas, em `rodizio_ordem` e `cor_por_equipe`) e **editar o texto da mensagem** (`MODELO_MENSAGEM`, que precisará ir para os dados salvos em vez de ficar fixo no código).
+1. **Editar o texto da mensagem pelo app** (último item da edição na Fase 1):
+   - Mover `MODELO_MENSAGEM` de `js/dados.js` para os dados salvos (ex.: campo `modelo_mensagem` em `base`), usando o modelo atual como padrão quando não existir.
+   - Tela/janela com uma caixa de texto grande para editar o modelo, lista dos marcadores disponíveis (`{MES}`, `{DATA}`, `{PORTEIROS}`, `{ESTACIONAMENTO}`, `{SOM}`, `{AUXILIAR DA PORTA}`, `{SANITÁRIO}`), botão Salvar e botão "Voltar ao texto padrão".
+   - Se criar arquivo novo, incluir no `service-worker.js` e aumentar a `VERSAO`.
+2. Publicar só com autorização do Maicon (`git add -A`, `git commit`, `git push`).
 
 Observações de teste:
 - No navegador interno do Claude Code, o botão Copiar só funciona com clique de verdade (chamar `.click()` por script é bloqueado). Isso é normal.
 - Para testar "Voltar aos dados oficiais" por script, substitua `window.confirm` antes.
 - Para testar a importação por script: montar um `File` com `DataTransfer`, colocar em `#arquivo-backup` e disparar `change` (com `window.confirm` substituído). Evitar clicar em "Exportar" de verdade nos testes, porque baixa um arquivo no computador.
 - Para testar sem internet: com o app já aberto uma vez, parar o servidor (preview_stop) e recarregar; conferir com `curl` que o servidor está mesmo desligado (pelo navegador, o service worker responde até endereços que não existem).
+- Para testar a tela de equipes por script: substituir `window.prompt`, `window.confirm` e `window.alert` antes de clicar nos botões.
 - Atenção: se o arquivo `dados/escalas-2027.json` for alterado, o app continua usando a cópia salva no navegador até tocar em "Voltar aos dados oficiais".
 
 ## Em andamento
@@ -57,6 +63,7 @@ Observações de teste:
 - **28/11/2026:** **publicado no GitHub Pages** (repositório público `maiconpbarbosa/app-escalas`). Testado no link: dados carregam, service worker ativo, 11 arquivos guardados.
 - **28/11/2026:** título da mensagem alterado a pedido do Maicon para começar com "A PAZ DE DEUS": `*A PAZ DE DEUS IRMÃOS E IRMÃS ESCALADOS PARA O ENSAIO DO MÊS DE ...*` (em `js/dados.js` e `docs/MENSAGEM-WHATSAPP.md`). Testado e publicado com a autorização do Maicon.
 - **28/11/2026:** a pedido do Maicon, "A PAZ DE DEUS" passou para uma linha própria, sem negrito, seguida de uma linha em branco e do título em negrito `*IRMÃOS E IRMÃS ESCALADOS ...*`. Testado e publicado com a autorização do Maicon.
+- **28/11/2026:** **edição das listas de equipes** (nova aba "Equipes"): adicionar, corrigir nome, mudar a ordem e remover, para as 5 escalas. Testado no notebook (inclusive a correção de nome aparecendo na tela do mês e na mensagem). Publicado com a autorização do Maicon.
 
 ## Pendências e dúvidas em aberto
 - Confirmar o emoji final da mensagem (por enquanto 🙏).

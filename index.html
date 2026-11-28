@@ -23,17 +23,28 @@
   </header>
 
   <main>
-    <!-- Escolha do mês -->
-    <nav class="seletor-mes" aria-label="Escolher mês">
-      <button id="mes-anterior" class="seta" aria-label="Mês anterior">‹</button>
-      <select id="mes" aria-label="Mês"></select>
-      <button id="mes-seguinte" class="seta" aria-label="Próximo mês">›</button>
+    <!-- Abas: trocar entre a tela do mês e a edição das equipes (js/tela-equipes.js) -->
+    <nav class="abas" aria-label="Telas">
+      <button class="aba ativa" data-tela="tela-mes">Mês</button>
+      <button class="aba" data-tela="tela-equipes">Equipes</button>
     </nav>
 
-    <!-- Conteúdo do mês (preenchido pelo js/tela-mes.js) -->
-    <div id="conteudo">
-      <p class="aviso">Carregando escalas…</p>
+    <div id="tela-mes">
+      <!-- Escolha do mês -->
+      <nav class="seletor-mes" aria-label="Escolher mês">
+        <button id="mes-anterior" class="seta" aria-label="Mês anterior">‹</button>
+        <select id="mes" aria-label="Mês"></select>
+        <button id="mes-seguinte" class="seta" aria-label="Próximo mês">›</button>
+      </nav>
+
+      <!-- Conteúdo do mês (preenchido pelo js/tela-mes.js) -->
+      <div id="conteudo">
+        <p class="aviso">Carregando escalas…</p>
+      </div>
     </div>
+
+    <!-- Edição das listas de equipes (preenchida pelo js/tela-equipes.js) -->
+    <div id="tela-equipes" hidden></div>
 
     <!-- Backup: salvar e recuperar os dados (js/backup.js) -->
     <section class="cartao backup">
@@ -41,7 +52,7 @@
         <span class="rotulo">Backup</span>
       </div>
       <p class="backup-texto">
-        As trocas ficam salvas só neste aparelho. Exporte um backup de vez em quando
+        As trocas e alterações ficam salvas só neste aparelho. Exporte um backup de vez em quando
         e guarde o arquivo (por exemplo, no Google Drive).
       </p>
       <div class="botoes">
@@ -63,6 +74,7 @@
   <script src="js/dados.js"></script>
   <script src="js/tela-mes.js"></script>
   <script src="js/backup.js"></script>
+  <script src="js/tela-equipes.js"></script>
   <script>
     // Liga o service worker (permite instalar e abrir sem internet)
     if ("serviceWorker" in navigator) {

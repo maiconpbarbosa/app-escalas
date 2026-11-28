@@ -238,6 +238,103 @@ const Dados = (() => {
   }
 
   // ----------------------------------------------------------
+  // EQUIPES (listas do rodízio de cada escala)
+  // ----------------------------------------------------------
+
+  // Cores das equipes, na ordem das escalas impressas:
+  // azul, verde, laranja, marrom, lilás, amarelo, rosa, verde-água
+  const PALETA = [
+    ["5B9BE6", "A9CCF5"], ["6CC24A", "B5E3A1"], ["F59A45", "FAC89A"], ["B98A5C", "DDC2A4"],
+    ["A97FD8", "D5C0F0"], ["E8C547", "F5E4A0"], ["E87DA8", "F6C6DA"], ["3FB8AF", "A8E0DB"],
+  ];
+
+  // Lista das escalas, para escolher qual editar
+  function listarEscalas() {
+    return base.escalas.map((e) => ({
+      id: e.id,
+      nome: e.nome,
+      quemServe: e.quem_serve,
+      formato: e.formato_equipe || "",
+    }));
+  }
+
+  // Equipes de uma escala, na ordem do rodízio, com cor e quantas datas usam cada uma
+  function equipesDaEscala(idEscala) {
+    const esc = escala(idEscala);
+    return (esc.rodizio_ordem || []).map((equipe) => ({
+      equipe,
+      cores: coresDaEquipe(esc, equipe),
+      datas: esc.datas.filter((d) => d.equipe === equipe).length,
+    }));
+  }
+
+  // Deixa o nome no padrão: maiúsculas, sem espaços sobrando e " / " entre os nomes
+  function normalizarNome(nome) {
+    return nome
+      .toUpperCase()
+      .split("/")
+      .map((n) => n.trim().replace(/\s+/g, " "))
+      .filter((n) => n)
+      .join(" / ");
+  }
+
+  // Adiciona uma equipe no fim do rodízio, com a próxima cor livre.
+  // Devolve { ok: true } ou { ok: false, erro: "motivo" }.
+  function adicionarEquipe(idEscala, nome) {
+    const esc = escala(idEscala);
+    nome = normalizarNome(nome);
+    if (!nome) return { ok: false, erro: "Digite o nome." };
+    esc.rodizio_ordem = esc.rodizio_ordem || [];
+    esc.cor_por_equipe = esc.cor_por_equipe || [];
+    if (esc.rodizio_ordem.includes(nome)) return { ok: false, erro: "Essa equipe já está na lista." };
+
+    // Escolhe a primeira cor da paleta que nenhuma equipe da lista está usando
+    const usadas = esc.rodizio_ordem.map((e) => coresDaEquipe(esc, e).forte.slice(1).toUpperCase());
+    const livre = PALETA.find(([forte]) => !usadas.includes(forte)) || PALETA[esc.rodizio_ordem.length % PALETA.length];
+
+    esc.rodizio_ordem.push(nome);
+    esc.cor_por_equipe = esc.cor_por_equipe.filter((c) => c.equipe !== nome);
+    esc.cor_por_equipe.push({ equipe: nome, cor_nome: livre[0], cor_data: livre[1] });
+    return salvar() ? { ok: true } : { ok: false, erro: "Não foi possível salvar." };
+  }
+
+  // Corrige o nome de uma equipe. As datas em que ela está escalada
+  // passam a mostrar o nome novo (a cor continua a mesma).
+  function renomearEquipe(idEscala, antigo, novo) {
+    const esc = escala(idEscala);
+    novo = normalizarNome(novo);
+    if (!novo) return { ok: false, erro: "Digite o nome." };
+    if (novo === antigo) return { ok: true };
+    if (esc.rodizio_ordem.includes(novo)) return { ok: false, erro: "Já existe uma equipe com esse nome." };
+
+    esc.rodizio_ordem = esc.rodizio_ordem.map((e) => (e === antigo ? novo : e));
+    (esc.cor_por_equipe || []).forEach((c) => { if (c.equipe === antigo) c.equipe = novo; });
+    esc.datas.forEach((d) => {
+      if (d.equipe === antigo) d.equipe = novo;
+      if (d.equipe_oficial === antigo) d.equipe_oficial = novo;
+    });
+    return salvar() ? { ok: true } : { ok: false, erro: "Não foi possível salvar." };
+  }
+
+  // Tira a equipe do rodízio. As datas em que ela já está escalada
+  // NÃO mudam (troque pela tela do mês, se precisar).
+  function removerEquipe(idEscala, nome) {
+    const esc = escala(idEscala);
+    esc.rodizio_ordem = esc.rodizio_ordem.filter((e) => e !== nome);
+    return salvar() ? { ok: true } : { ok: false, erro: "Não foi possível salvar." };
+  }
+
+  // Sobe (-1) ou desce (+1) a equipe na ordem do rodízio
+  function moverEquipe(idEscala, nome, direcao) {
+    const lista = escala(idEscala).rodizio_ordem;
+    const i = lista.indexOf(nome);
+    const j = i + direcao;
+    if (i < 0 || j < 0 || j >= lista.length) return { ok: true };
+    [lista[i], lista[j]] = [lista[j], lista[i]];
+    return salvar() ? { ok: true } : { ok: false, erro: "Não foi possível salvar." };
+  }
+
+  // ----------------------------------------------------------
   // BACKUP
   // ----------------------------------------------------------
 
@@ -283,5 +380,6 @@ const Dados = (() => {
     carregar, ano, resumoDoMes, mensagemDoMes, NOMES_MESES,
     trocarEscalado, desfazerTroca, temAlteracoes, voltarAosOficiais,
     exportar, importar,
+    listarEscalas, equipesDaEscala, adicionarEquipe, renomearEquipe, removerEquipe, moverEquipe,
   };
 })();
