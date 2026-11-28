@@ -3,7 +3,9 @@
 Transcrito da aba PAINEL do `Escala 2026.xlsx`. No WhatsApp, `*texto*` vira **negrito** e `` `texto` `` vira fonte monoespaçada.
 
 ```
-*A PAZ DE DEUS IRMÃOS E IRMÃS ESCALADOS PARA O ENSAIO DO MÊS DE `{MÊS} {DD/MM/AAAA}`*
+A PAZ DE DEUS
+
+*IRMÃOS E IRMÃS ESCALADOS PARA O ENSAIO DO MÊS DE `{MÊS} {DD/MM/AAAA}`*
 
 Portanto, meus amados irmãos, sede firmes e constantes, sempre abundantes na obra do Senhor, sabendo que o vosso trabalho não é vão no Senhor.
 (1 Coríntios 15:58)
