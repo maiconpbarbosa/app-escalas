@@ -26,3 +26,4 @@
 | 28/11/2026 | Publicado no GitHub Pages, repositório **público** `maiconpbarbosa/app-escalas`. | Aprovado pelo Maicon, ciente de que os nomes das escalas ficam visíveis a quem tiver o link. Gratuito e com https (necessário para instalar no celular). |
 | 28/11/2026 | Edição das equipes em uma aba própria ("Equipes"), separada da tela do mês. | A tela do mês continua simples para o uso do dia a dia. |
 | 28/11/2026 | Editar a lista não refaz o rodízio: corrigir nome corrige também as datas; remover tira só da lista; as datas já escaladas só mudam pela troca na aba Mês. | Evita mudar sem querer as escalas de 2027 já aprovadas. Refazer o rodízio automaticamente fica para quando o Maicon pedir. |
+| 28/11/2026 | O texto da mensagem é editado pelo próprio app; o texto padrão continua no código e o editado fica salvo nos dados do aparelho (e no backup). | O Maicon pode mudar a mensagem sozinho pelo celular, sem precisar de programação, e sempre pode voltar ao padrão. |

@@ -186,7 +186,8 @@ const Dados = (() => {
   // Modelo igual ao docs/MENSAGEM-WHATSAPP.md.
   // As palavras entre chaves {ASSIM} são trocadas pelos dados do mês.
   // No WhatsApp: *texto* = negrito e `texto` = letra monoespaçada.
-  // (Mais à frente este texto poderá ser editado pelo app.)
+  // Este é o texto PADRÃO. Se o Maicon editar o texto pelo app,
+  // a versão dele fica salva em base.modelo_mensagem (e vai no backup).
   // ----------------------------------------------------------
   const MODELO_MENSAGEM = [
     "A PAZ DE DEUS",
@@ -230,11 +231,43 @@ const Dados = (() => {
       "{SANITÁRIO}": nome("Sanitário"),
     };
 
-    let texto = MODELO_MENSAGEM;
+    let texto = modeloMensagem();
     for (const [chave, valor] of Object.entries(valores)) {
       texto = texto.split(chave).join(valor);
     }
     return texto;
+  }
+
+  // Marcadores que podem ser usados no texto da mensagem
+  const MARCADORES = [
+    { marcador: "{MES}", explicacao: "nome do mês (ex.: JANEIRO)" },
+    { marcador: "{DATA}", explicacao: "data do ensaio (ex.: 09/01/2027)" },
+    { marcador: "{PORTEIROS}", explicacao: "dupla de porteiros" },
+    { marcador: "{ESTACIONAMENTO}", explicacao: "irmão do estacionamento" },
+    { marcador: "{SOM}", explicacao: "operador do som" },
+    { marcador: "{AUXILIAR DA PORTA}", explicacao: "irmã da porta" },
+    { marcador: "{SANITÁRIO}", explicacao: "irmã do sanitário" },
+  ];
+
+  // Texto em uso: o editado pelo Maicon ou, se não houver, o padrão
+  function modeloMensagem() {
+    return (base && base.modelo_mensagem) || MODELO_MENSAGEM;
+  }
+
+  function modeloEhPadrao() {
+    return !(base && base.modelo_mensagem);
+  }
+
+  // Salva o texto editado. Texto vazio = volta ao padrão.
+  function salvarModeloMensagem(texto) {
+    texto = (texto || "").replace(/\r\n/g, "\n").trim();
+    if (!texto || texto === MODELO_MENSAGEM) delete base.modelo_mensagem;
+    else base.modelo_mensagem = texto;
+    return salvar() ? { ok: true } : { ok: false, erro: "Não foi possível salvar." };
+  }
+
+  function voltarModeloPadrao() {
+    return salvarModeloMensagem("");
   }
 
   // ----------------------------------------------------------
@@ -380,6 +413,7 @@ const Dados = (() => {
     carregar, ano, resumoDoMes, mensagemDoMes, NOMES_MESES,
     trocarEscalado, desfazerTroca, temAlteracoes, voltarAosOficiais,
     exportar, importar,
+    MARCADORES, modeloMensagem, modeloEhPadrao, salvarModeloMensagem, voltarModeloPadrao,
     listarEscalas, equipesDaEscala, adicionarEquipe, renomearEquipe, removerEquipe, moverEquipe,
   };
 })();

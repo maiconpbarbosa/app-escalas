@@ -12,12 +12,13 @@
 - `js/dados.js`: **camada de dados** (objeto `Dados`). Só ela lê e grava dados. Na Fase 2, trocar só este arquivo para a nuvem.
   - Leitura: `carregar()` (usa as trocas salvas no `localStorage`, chave `escalas-dados`; se não houver, lê `dados/escalas-2027.json`), `ano()`, `resumoDoMes(mes)`, `mensagemDoMes(mes)`, `NOMES_MESES`.
   - Edição: `trocarEscalado(idEscala, data, novoNome, parte?)`, `desfazerTroca(idEscala, data)`, `temAlteracoes()`, `voltarAosOficiais()`.
+  - Texto da mensagem: `MODELO_MENSAGEM` é o texto **padrão**; o texto editado pelo Maicon fica em `base.modelo_mensagem` (vai no backup; some ao "Voltar aos dados oficiais"). Funções: `modeloMensagem()`, `modeloEhPadrao()`, `salvarModeloMensagem(texto)`, `voltarModeloPadrao()`, lista `MARCADORES`.
   - Equipes: `listarEscalas()`, `equipesDaEscala(id)`, `adicionarEquipe(id, nome)`, `renomearEquipe(id, antigo, novo)`, `removerEquipe(id, nome)`, `moverEquipe(id, nome, ±1)` (todas devolvem `{ok}` ou `{ok:false, erro}`). Nomes normalizados em maiúsculas com " / ". Nova equipe recebe a 1ª cor livre da `PALETA` (8 cores das escalas impressas). Corrigir nome também corrige as datas (e `equipe_oficial`). Remover tira só da lista; as datas já escaladas não mudam. Mudar a lista **não** refaz o rodízio.
   - Backup: `exportar()` (texto JSON com as trocas) e `importar(texto)` (confere `ano`, `escalas` e as 5 escalas obrigatórias; devolve `{ok}` ou `{ok:false, erro}`).
   - Ao trocar, o nome oficial fica guardado no campo `equipe_oficial` da data (é assim que a tela mostra "trocado" e permite desfazer).
   - Porta/Sanitário: `parte` 0 = Auxiliar da Porta, 1 = Sanitário. Escolher da lista troca a dupla inteira; digitar um nome troca só aquela irmã.
   - O modelo da mensagem fica na constante `MODELO_MENSAGEM` (marcadores `{MES}`, `{DATA}`, `{PORTEIROS}`, `{ESTACIONAMENTO}`, `{SOM}`, `{AUXILIAR DA PORTA}`, `{SANITÁRIO}`).
-- `js/tela-mes.js`: tela do mês (seletor de mês + cartões "Ensaio", "Mensagem para o WhatsApp" e "Reunião de Jovens"). Tocar em um nome abre a janela de troca (`abrirTroca`). Quando há trocas, aparece no fim o botão "Voltar aos dados oficiais" (pede confirmação).
+- `js/tela-mes.js`: tela do mês (seletor de mês + cartões "Ensaio", "Mensagem para o WhatsApp" e "Reunião de Jovens"). Tocar em um nome abre a janela de troca (`abrirTroca`). O botão "✎ Editar texto" no cartão da mensagem abre `abrirEdicaoTexto` (caixa de texto, botões que inserem os marcadores no cursor, Salvar com aviso se faltar marcador, Voltar ao padrão). Quando há trocas, aparece no fim o botão "Voltar aos dados oficiais" (pede confirmação).
 - `js/tela-equipes.js`: abas **Mês / Equipes** (alternam `#tela-mes` e `#tela-equipes`; ao voltar para Mês, redesenha) e a tela de equipes: escolher a escala, ↑ ↓ para a ordem, ✎ corrigir nome (`prompt`), ✕ remover (`confirm`), campo para adicionar.
 - `js/backup.js`: cartão "Backup" no fim da página (fixo no `index.html`). Exportar baixa `escalas-backup-AAAA-MM-DD.json`; Importar abre a escolha de arquivo, pede confirmação, substitui os dados e recarrega a página.
 - `manifest.webmanifest`: configuração do PWA (nome, cores, ícones).
@@ -33,11 +34,9 @@
 - O `gh` (GitHub CLI) **não** está instalado; configurações do repositório são feitas pelo site (o Maicon está logado no navegador interno do Claude Code).
 
 ## Próximo passo
-1. **Editar o texto da mensagem pelo app** (último item da edição na Fase 1):
-   - Mover `MODELO_MENSAGEM` de `js/dados.js` para os dados salvos (ex.: campo `modelo_mensagem` em `base`), usando o modelo atual como padrão quando não existir.
-   - Tela/janela com uma caixa de texto grande para editar o modelo, lista dos marcadores disponíveis (`{MES}`, `{DATA}`, `{PORTEIROS}`, `{ESTACIONAMENTO}`, `{SOM}`, `{AUXILIAR DA PORTA}`, `{SANITÁRIO}`), botão Salvar e botão "Voltar ao texto padrão".
-   - Se criar arquivo novo, incluir no `service-worker.js` e aumentar a `VERSAO`.
-2. Publicar só com autorização do Maicon (`git add -A`, `git commit`, `git push`).
+A **Fase 1 está completa** (tela do mês, mensagem, troca, equipes, texto da mensagem, backup, PWA publicado).
+1. O Maicon usa o app no celular e pede ajustes. Fazer um ajuste por vez, testar no notebook e publicar só com autorização.
+2. Ideias para depois (só se o Maicon pedir): montar o rodízio automaticamente a partir da lista (ex.: escalas de 2028); confirmar o emoji final; Fase 2 (nuvem, login e permissões — escolher Supabase ou Firebase).
 
 Observações de teste:
 - No navegador interno do Claude Code, o botão Copiar só funciona com clique de verdade (chamar `.click()` por script é bloqueado). Isso é normal.
@@ -64,6 +63,7 @@ Observações de teste:
 - **28/11/2026:** título da mensagem alterado a pedido do Maicon para começar com "A PAZ DE DEUS": `*A PAZ DE DEUS IRMÃOS E IRMÃS ESCALADOS PARA O ENSAIO DO MÊS DE ...*` (em `js/dados.js` e `docs/MENSAGEM-WHATSAPP.md`). Testado e publicado com a autorização do Maicon.
 - **28/11/2026:** a pedido do Maicon, "A PAZ DE DEUS" passou para uma linha própria, sem negrito, seguida de uma linha em branco e do título em negrito `*IRMÃOS E IRMÃS ESCALADOS ...*`. Testado e publicado com a autorização do Maicon.
 - **28/11/2026:** **edição das listas de equipes** (nova aba "Equipes"): adicionar, corrigir nome, mudar a ordem e remover, para as 5 escalas. Testado no notebook (inclusive a correção de nome aparecendo na tela do mês e na mensagem). Publicado com a autorização do Maicon.
+- **28/11/2026:** **edição do texto da mensagem pelo app** (botão "✎ Editar texto"). Testado no notebook: salvar, inserir marcador, aviso de marcador faltando, continua após recarregar, vai no backup, voltar ao padrão. Publicado com a autorização do Maicon.
 
 ## Pendências e dúvidas em aberto
 - Confirmar o emoji final da mensagem (por enquanto 🙏).

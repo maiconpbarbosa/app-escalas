@@ -140,6 +140,70 @@ function abrirTroca(item) {
   janela.showModal();
 }
 
+// Abre a janela para editar o texto (modelo) da mensagem do WhatsApp.
+// Usa a mesma janela (dialog) da troca de escalados.
+function abrirEdicaoTexto() {
+  janela.innerHTML = `
+    <form method="dialog" class="janela">
+      <h2>Editar texto da mensagem</h2>
+      <p class="janela-data">
+        As palavras entre chaves são trocadas pelos dados do mês.
+        Toque em uma delas para colocar onde está o cursor.
+        No WhatsApp, *texto* sai em negrito.
+      </p>
+      <div class="marcadores">
+        ${Dados.MARCADORES.map(
+          (m) => `<button type="button" class="marcador" data-m="${seguro(m.marcador)}"
+                   title="${seguro(m.explicacao)}">${seguro(m.marcador)}</button>`
+        ).join("")}
+      </div>
+      <textarea id="campo-texto" class="campo-texto" rows="14" spellcheck="false"></textarea>
+      <div class="botoes-janela">
+        <button type="button" class="botao" id="salvar-texto">Salvar</button>
+        <button type="button" class="botao botao-cinza-fixo" id="padrao-texto"
+          ${Dados.modeloEhPadrao() ? "disabled" : ""}>Voltar ao padrão</button>
+      </div>
+      <button value="cancelar" class="botao botao-cinza">Cancelar</button>
+    </form>`;
+
+  const campo = janela.querySelector("#campo-texto");
+  campo.value = Dados.modeloMensagem();
+
+  // Botões dos marcadores: inserem o marcador na posição do cursor
+  janela.querySelectorAll(".marcador").forEach((b) =>
+    b.addEventListener("click", () => {
+      const ini = campo.selectionStart, fim = campo.selectionEnd;
+      campo.value = campo.value.slice(0, ini) + b.dataset.m + campo.value.slice(fim);
+      campo.focus();
+      campo.selectionStart = campo.selectionEnd = ini + b.dataset.m.length;
+    })
+  );
+
+  janela.querySelector("#salvar-texto").addEventListener("click", () => {
+    if (!campo.value.trim()) {
+      alert("O texto está vazio. Para usar o texto original, toque em \"Voltar ao padrão\".");
+      return;
+    }
+    // Avisa se algum nome escalado ficou de fora da mensagem
+    const faltando = Dados.MARCADORES.map((m) => m.marcador).filter((m) => !campo.value.includes(m));
+    if (faltando.length && !confirm(`O texto não tem: ${faltando.join(", ")}.\n\nSalvar mesmo assim?`)) return;
+
+    const r = Dados.salvarModeloMensagem(campo.value);
+    if (!r.ok) return alert(r.erro);
+    janela.close();
+    mostrarMes(Number(seletor.value));
+  });
+
+  janela.querySelector("#padrao-texto").addEventListener("click", () => {
+    if (!confirm("Voltar ao texto padrão da mensagem? O texto editado será apagado.")) return;
+    Dados.voltarModeloPadrao();
+    janela.close();
+    mostrarMes(Number(seletor.value));
+  });
+
+  janela.showModal();
+}
+
 // Desenha o mês escolhido
 function mostrarMes(mes) {
   const r = Dados.resumoDoMes(mes);
@@ -182,6 +246,7 @@ function mostrarMes(mes) {
       <section class="cartao">
         <div class="cartao-topo">
           <span class="rotulo">Mensagem para o WhatsApp</span>
+          <button id="editar-texto" class="botao-topo">✎ Editar texto</button>
         </div>
         <pre class="mensagem" id="texto-mensagem">${seguro(mensagem)}</pre>
         <div class="botoes">
@@ -213,7 +278,7 @@ function mostrarMes(mes) {
   if (botaoOficiais)
     botaoOficiais.addEventListener("click", async () => {
       const ok = confirm(
-        "Apagar TODAS as alterações feitas no app (trocas e equipes) e voltar às escalas oficiais?\n\nIsso não pode ser desfeito."
+        "Apagar TODAS as alterações feitas no app (trocas, equipes e texto da mensagem) e voltar às escalas oficiais?\n\nIsso não pode ser desfeito."
       );
       if (!ok) return;
       await Dados.voltarAosOficiais();
@@ -227,6 +292,7 @@ function mostrarMes(mes) {
       botao.textContent = ok ? "Copiado ✓" : "Não foi possível copiar";
       setTimeout(() => (botao.textContent = "Copiar"), 2000);
     });
+    document.getElementById("editar-texto").addEventListener("click", abrirEdicaoTexto);
   }
   try { localStorage.setItem("ultimoMes", String(mes)); } catch (e) {} // lembra o último mês visto
 }

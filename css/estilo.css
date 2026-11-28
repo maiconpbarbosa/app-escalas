@@ -282,3 +282,44 @@ button.funcao-nome:active { filter: brightness(0.92); }
 .mini-perigo { color: #B42318; }
 .nova-equipe { padding: 12px 14px 14px; border-top: 1px solid var(--borda); }
 .nova-equipe .dica { margin: 0 0 8px; }
+
+/* Botão "Editar texto" no topo do cartão da mensagem */
+.botao-topo {
+  margin-left: auto;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Janela de edição do texto */
+.marcadores { display: flex; flex-wrap: wrap; gap: 6px; }
+.marcador {
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 8px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #EEF1F5;
+  color: var(--texto);
+  cursor: pointer;
+}
+.campo-texto {
+  width: 100%;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  padding: 10px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  resize: vertical;
+}
+.botoes-janela { display: flex; gap: 8px; }
+.botoes-janela .botao { flex: 1; }
+.botoes-janela .botao:disabled { opacity: 0.45; cursor: default; }
