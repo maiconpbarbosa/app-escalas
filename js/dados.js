@@ -189,7 +189,7 @@ const Dados = (() => {
   // (Mais à frente este texto poderá ser editado pelo app.)
   // ----------------------------------------------------------
   const MODELO_MENSAGEM = [
-    "*IRMÃOS E IRMÃS ESCALADOS PARA O ENSAIO DO MÊS DE `{MES} {DATA}`*",
+    "*A PAZ DE DEUS IRMÃOS E IRMÃS ESCALADOS PARA O ENSAIO DO MÊS DE `{MES} {DATA}`*",
     "",
     "Portanto, meus amados irmãos, sede firmes e constantes, sempre abundantes na obra do Senhor, sabendo que o vosso trabalho não é vão no Senhor.",
     "(1 Coríntios 15:58)",

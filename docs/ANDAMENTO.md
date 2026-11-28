@@ -55,6 +55,7 @@ Observações de teste:
 - **28/11/2026:** **PWA instalável**: ícones (cartão branco com faixas coloridas sobre fundo `#1E2A3A`), manifest completo, ajustes para iPhone e service worker. Testado no navegador: service worker ativo, 11 arquivos guardados e o app abriu com o servidor desligado.
 
 - **28/11/2026:** **publicado no GitHub Pages** (repositório público `maiconpbarbosa/app-escalas`). Testado no link: dados carregam, service worker ativo, 11 arquivos guardados.
+- **28/11/2026:** título da mensagem alterado a pedido do Maicon para começar com "A PAZ DE DEUS": `*A PAZ DE DEUS IRMÃOS E IRMÃS ESCALADOS PARA O ENSAIO DO MÊS DE ...*` (em `js/dados.js` e `docs/MENSAGEM-WHATSAPP.md`). Testado e publicado com a autorização do Maicon.
 
 ## Pendências e dúvidas em aberto
 - Confirmar o emoji final da mensagem (por enquanto 🙏).
